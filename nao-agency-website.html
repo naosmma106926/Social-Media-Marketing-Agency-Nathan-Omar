@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nao Agency | Social Media Marketing for Small Business</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Nao Agency is a social media marketing agency helping small businesses grow with strategic content, ads, and branding." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020817;
+      --bg-alt: #071326;
+      --card: #0e1a33;
+      --primary: #41e4ff;
+      --primary-soft: rgba(65, 228, 255, 0.1);
+      --text: #ffffff;
+      --muted: #a9b4d5;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 60px rgba(3, 10, 30, 0.8);
+      --transition-fast: 0.18s ease-out;
+      --max-width: 1120px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at top left,#102040,var(--bg));color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .page{min-height:100vh;display:flex;flex-direction:column}
+    .container{width:100%;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    section{padding:80px 0;scroll-margin-top:80px}
+    h1,h2,h3,h4{font-weight:600;letter-spacing:.02em}
+    .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--muted);margin-bottom:8px}
+    .section-header{max-width:620px;margin-bottom:36px}
+    .section-header h2{font-size:28px;margin-bottom:8px}
+    .section-header p{color:var(--muted);font-size:14px}
+    header{position:sticky;top:0;z-index:40;background:linear-gradient(to bottom,rgba(2,8,23,.96),rgba(2,8,23,.8),transparent);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.03)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:var(--max-width);margin:0 auto}
+    .nav-left{display:flex;align-items:center;gap:10px}
+    .nav-logo{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+    .nav-logo img{width:100%;height:100%;object-fit:cover}
+    .nav-title{display:flex;flex-direction:column;line-height:1.2}
+    .nav-title span:first-child{font-weight:600;font-size:16px}
+    .nav-title span:last-child{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+    .nav-links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+    .nav-links a{position:relative;padding-bottom:2px}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--primary);border-radius:999px;transition:width var(--transition-fast)}
+    .nav-links a:hover{color:#e7ecff}
+    .nav-links a:hover::after{width:16px}
+    .nav-cta{display:flex;align-items:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-pill);padding:9px 16px;font-size:13px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:background var(--transition-fast),transform var(--transition-fast),box-shadow var(--transition-fast),border-color var(--transition-fast),color var(--transition-fast);background:transparent;color:var(--text)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),#6df5ff);color:#020617;box-shadow:0 10px 30px rgba(0,200,255,.5)}
+    .btn-primary:hover{transform:translateY(-1px) translateZ(0);box-shadow:0 14px 40px rgba(0,200,255,.65)}
+    .btn-ghost{border-color:rgba(255,255,255,.15);background:rgba(10,22,50,.6)}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(15,30,70,.9)}
+    .nav-toggle{display:none;border:none;background:transparent;cursor:pointer;padding:4px;color:var(--text)}
+    .nav-toggle span{display:block;width:18px;height:2px;background:var(--text);margin:3px 0;border-radius:999px}
+    .hero{padding-top:40px;padding-bottom:80px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:50px;align-items:center}
+    .hero-kicker{display:inline-flex;align-items:center;gap:10px;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(10,24,55,.8);border:1px solid rgba(255,255,255,.06);margin-bottom:18px;font-size:11px;color:var(--muted)}
+    .hero-kicker span.tag{padding:3px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.16em}
+    .hero-title{font-size:clamp(32px,4vw,40px);margin-bottom:12px}
+    .hero-title span.highlight{background:linear-gradient(135deg,var(--primary),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-subtitle{color:var(--muted);font-size:14px;max-width:460px;margin-bottom:22px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+    .hero-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+    .hero-note-dot{width:8px;height:8px;border-radius:999px;background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.3)}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px;max-width:360px}
+    .stat-card{border-radius:14px;padding:10px 12px;background:rgba(10,24,55,.9);border:1px solid rgba(255,255,255,.04);font-size:11px;color:var(--muted)}
+    .stat-card strong{display:block;font-size:16px;color:#fff}
+    .hero-right{position:relative}
+    .hero-panel{border-radius:22px;padding:18px 18px 20px;background:radial-gradient(circle at top left,rgba(65,228,255,.2),rgba(7,19,38,.95));border:1px solid rgba(65,228,255,.5);box-shadow:var(--shadow-soft);display:flex;flex-direction:column;gap:16px}
+    .hero-panel-header{display:flex;justify-content:space-between;align-items:center}
+    .hero-panel-header h3{font-size:13px}
+    .hero-chip{font-size:10px;text-transform:uppercase;letter-spacing:.16em;padding:4px 10px;border-radius:var(--radius-pill);background:rgba(3,7,18,.5);border:1px solid rgba(255,255,255,.16)}
+    .hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .metric{border-radius:14px;padding:10px 12px;background:rgba(2,6,23,.65);border:1px solid rgba(255,255,255,.08);font-size:11px;color:var(--muted)}
+    .metric strong{display:block;font-size:16px;color:var(--text);margin-bottom:2px}
+    .metric span.trend{font-size:11px;color:#4ade80}
+    .hero-panel-footer{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+    .avatar-row{display:flex;align-items:center}
+    .avatar-circle{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:radial-gradient(circle at 30% 30%,#fff,#64748b);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#020617;margin-right:-6px}
+    .two-column{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+    .card{border-radius:var(--radius-lg);background:radial-gradient(circle at top left,rgba(65,228,255,.1),var(--card));border:1px solid var(--border-subtle);padding:20px 18px;box-shadow:0 12px 40px rgba(2,6,23,.7)}
+    .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .service{border-radius:14px;padding:14px 13px;border:1px solid rgba(255,255,255,.05);background:rgba(7,19,38,.85);font-size:13px}
+    .service h3{font-size:14px;margin-bottom:4px}
+    .service p{font-size:12px;color:var(--muted)}
+    .pill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .pill{padding:4px 10px;border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.12);font-size:11px;color:var(--muted)}
+    .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .case-card{border-radius:var(--radius-lg);padding:14px 14px 16px;background:rgba(5,15,34,.95);border:1px solid rgba(65,228,255,.18);display:flex;flex-direction:column;gap:8px;font-size:12px}
+    .case-tag{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+    .case-title{font-size:14px;font-weight:500}
+    .case-metric-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+    .case-metric{padding:4px 8px;border-radius:var(--radius-pill);background:rgba(9,20,46,.9);font-size:11px;color:var(--muted)}
+    .case-metric strong{color:#fff}
+    .process-list{display:grid;gap:12px}
+    .step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;font-size:13px}
+    .step-number{width:32px;height:32px;border-radius:12px;background:rgba(15,23,42,.9);border:1px solid rgba(65,228,255,.4);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+    .step h3{font-size:14px;margin-bottom:4px}
+    .step p{color:var(--muted);font-size:12px}
+    .trust-row{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+    .quote-card{flex:1 1 260px;border-radius:var(--radius-lg);background:rgba(5,15,34,.95);border:1px solid rgba(255,255,255,.06);padding:18px 16px;font-size:13px}
+    .quote-card p{margin-bottom:10px}
+    .quote-meta{font-size:12px;color:var(--muted)}
+    .badge-list{flex:1 1 220px;display:grid;gap:10px;align-content:flex-start;font-size:12px}
+    .badge-item{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.08);background:rgba(7,19,38,.9);color:var(--muted)}
+    .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+    .contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
+    form{display:grid;gap:12px;margin-top:8px}
+    label{font-size:12px;margin-bottom:4px;display:block}
+    input,textarea,select{width:100%;border-radius:10px;border:1px solid rgba(148,163,184,.6);background:rgba(15,23,42,.9);padding:9px 11px;color:var(--text);font:inherit;font-size:13px;outline:none;transition:border-color var(--transition-fast),box-shadow var(--transition-fast),background var(--transition-fast)}
+    textarea{resize:vertical;min-height:96px}
+    input::placeholder,textarea::placeholder{color:#64748b}
+    input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 1px rgba(65,228,255,.4);background:rgba(15,23,42,1)}
+    .field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .contact-meta{font-size:13px;color:var(--muted)}
+    .contact-meta-list{margin-top:16px;display:grid;gap:8px;font-size:13px}
+    .contact-meta-list span.label{color:#e5e7eb;font-weight:500}
+    .contact-card{border-radius:var(--radius-lg);padding:18px 16px;background:rgba(7,19,38,.95);border:1px solid rgba(148,163,184,.4);font-size:13px;display:grid;gap:10px}
+    .contact-tag-row{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--muted)}
+    footer{padding:26px 0 40px;border-top:1px solid rgba(148,163,184,.4);background:#020617;margin-top:40px}
+    .footer-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:11px;color:#9ca3af}
+    .footer-links{display:flex;flex-wrap:wrap;gap:10px}
+    .footer-links a:hover{color:#e5e7eb}
+    @media (max-width:880px){
+      .hero-grid,.two-column,.work-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+      .hero{padding-top:30px}
+      .hero-grid{gap:30px}
+      .hero-panel{max-width:420px;margin:0 auto}
+      .work-grid{grid-template-columns:minmax(0,1fr)}
+      .contact-card{order:-1}
+      .nav-links,.nav-cta{display:none}
+      .nav-toggle{display:block}
+      .nav-links.open,.nav-cta.open{display:flex}
+      .nav-links.open{flex-direction:column;align-items:flex-start;gap:12px;margin-top:14px}
+      .nav-cta.open{margin-top:10px}
+      header{background:rgba(2,8,23,.97)}
+      .nav{flex-direction:column;align-items:stretch}
+    }
+    @media (max-width:520px){
+      section{padding:64px 0}
+      .hero-title{font-size:28px}
+      .field-row{grid-template-columns:minmax(0,1fr)}
+      .service-grid{grid-template-columns:minmax(0,1fr)}
+      .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav container">
+        <div class="nav-left">
+          <div class="nav-logo">
+            <img src="nao-logo.png" alt="Nao Agency logo" />
+          </div>
+          <div class="nav-title">
+            <span>NAO AGENCY</span>
+            <span>Social media marketing</span>
+          </div>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-cta">
+          <a href="#contact" class="btn btn-ghost">Book a call</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="tag">Small Business Focused</span>
+              <span>Based in your pocket — always online.</span>
+            </div>
+            <h1 class="hero-title">
+              Social media that actually
+              <span class="highlight">brings you customers.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Nao Agency helps local and growing businesses turn Instagram, TikTok and other platforms into repeat customers — not just likes.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Schedule a free strategy session</a>
+              <a href="#work" class="btn btn-ghost">See example results</a>
+            </div>
+            <div class="hero-note">
+              <span class="hero-note-dot"></span>
+              <span>Done-for-you content, ads & strategy — so you can stay focused on running your business.</span>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <strong>+150%</strong>
+                Average increase in monthly social reach for our clients.
+              </div>
+              <div class="stat-card">
+                <strong>3–6 mo.</strong>
+                Typical timeframe to see consistent results.
+              </div>
+              <div class="stat-card">
+                <strong>100%</strong>
+                Custom content built around your brand & local audience.
+              </div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-panel">
+              <div class="hero-panel-header">
+                <h3>Client snapshot — local café</h3>
+                <span class="hero-chip">Real performance</span>
+              </div>
+              <div class="hero-metrics">
+                <div class="metric">
+                  <strong>+212%</strong>
+                  <span>Instagram profile visits</span>
+                  <span class="trend">+4.2k last 30 days</span>
+                </div>
+                <div class="metric">
+                  <strong>3.1x</strong>
+                  <span>Return on ad spend</span>
+                  <span class="trend">From local promo campaigns</span>
+                </div>
+                <div class="metric">
+                  <strong>+87</strong>
+                  <span>New monthly followers</span>
+                  <span class="trend">Organic + paid</span>
+                </div>
+                <div class="metric">
+                  <strong>+38%</strong>
+                  <span>More in-store visits</span>
+                  <span class="trend">From tracked social offers</span>
+                </div>
+              </div>
+              <div class="hero-panel-footer">
+                <div class="avatar-row">
+                  <div class="avatar-circle">N</div>
+                  <div class="avatar-circle">A</div>
+                  <div class="avatar-circle">O</div>
+                </div>
+                <span>Let’s plug your business into this kind of growth.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container two-column">
+          <div>
+            <div class="section-header">
+              <div class="eyebrow">About Nao Agency</div>
+              <h2>We’re the plug between your brand and your customers’ screens.</h2>
+              <p>
+                We partner with small businesses, creators, and local brands that want to look professional online
+                <strong>without</strong> trying to become full-time content creators.
+                Nao Agency handles the strategy, content, and consistency — you handle the business.
+              </p>
+            </div>
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:6px;">What makes us different</h3>
+              <ul style="list-style:none;margin-top:6px;display:grid;gap:6px;font-size:13px;color:var(--muted);">
+                <li>• We focus on <strong>local, real-world outcomes</strong> — bookings, foot traffic, and sales.</li>
+                <li>• We keep your content <strong>on-brand and on-trend</strong>, not cookie-cutter templates.</li>
+                <li>• We’re small and accessible — you can actually talk to the people running your account.</li>
+              </ul>
+              <div class="pill-list">
+                <span class="pill">Instagram &amp; TikTok first</span>
+                <span class="pill">Short-form content</span>
+                <span class="pill">Paid ads & funnels</span>
+                <span class="pill">Brand & visual identity</span>
+                <span class="pill">Analytics you can understand</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="services">
+            <div class="section-header" style="margin-bottom:18px;">
+              <div class="eyebrow">Services</div>
+              <h2>Everything you need to look legit online.</h2>
+              <p>Pick a single service or let us build a full package around your goals and budget.</p>
+            </div>
+            <div class="service-grid">
+              <div class="service">
+                <h3>Social Media Management</h3>
+                <p>We plan, post, and manage your content calendar so your profiles stay active and on-brand, every week.</p>
+              </div>
+              <div class="service">
+                <h3>Content Creation</h3>
+                <p>Short-form videos, carousels, photos and stories created specifically for your brand and local audience.</p>
+              </div>
+              <div class="service">
+                <h3>Paid Social Ads</h3>
+                <p>Smart campaigns on Instagram, Facebook & TikTok to drive real actions — bookings, messages, store visits.</p>
+              </div>
+              <div class="service">
+                <h3>Launch & Promo Campaigns</h3>
+                <p>New product? Grand opening? Seasonal offer? We design the strategy, content, and ads around your launch.</p>
+              </div>
+            </div>
+            <p style="margin-top:14px;font-size:12px;color:var(--muted);">
+              Need something custom (UGC, branding, or ongoing consulting)? Mention it in your message and we’ll build a custom plan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="container">
+          <div class="section-header">
+            <div class="eyebrow">Client Work</div>
+            <h2>Real-world results you can show on a card.</h2>
+            <p>
+              These are example style case studies you can customize with your own numbers, screenshots, and brands.
+              Use this section as a visual reference when you talk to potential clients.
+            </p>
+          </div>
+          <div class="work-grid">
+            <article class="case-card">
+              <div class="case-tag">Hospitality · Instagram & TikTok</div>
+              <div class="case-title">Local café: From quiet feed to daily DMs.</div>
+              <p>Reels + story offers + local hashtag strategy.</p>
+              <div class="case-metric-row">
+                <span class="case-metric"><strong>+190%</strong> profile visits</span>
+                <span class="case-metric"><strong>+74%</strong> story views</span>
+                <span class="case-metric"><strong>60+</strong> monthly DMs</span>
+              </div>
+            </article>
+            <article class="case-card">
+              <div class="case-tag">Service Business · Paid Ads</div>
+              <div class="case-title">Home service brand: Booked-out weekends.</div>
+              <p>Geo-targeted Instagram & Facebook ad campaigns.</p>
+              <div class="case-metric-row">
+                <span class="case-metric"><strong>3.4x</strong> ROAS on ads</span>
+                <span class="case-metric"><strong>+48%</strong> booking requests</span>
+                <span class="case-metric"><strong>17</strong> new reviews</span>
+              </div>
+            </article>
+            <article class="case-card">
+              <div class="case-tag">E-commerce · Content & Strategy</div>
+              <div class="case-title">Online store: Turning views into orders.</div>
+              <p>UGC-style content + retargeting ads around best-sellers.</p>
+              <div class="case-metric-row">
+                <span class="case-metric"><strong>+132%</strong> website clicks</span>
+                <span class="case-metric"><strong>+27%</strong> conversion rate</span>
+                <span class="case-metric"><strong>+2.1x</strong> monthly revenue</span>
+              </div>
+            </article>
+          </div>
+          <p style="margin-top:18px;font-size:12px;color:var(--muted);">
+            Want us to put your brand here? Let’s build your own case study.
+            <a href="#contact" style="color:var(--primary);text-decoration:underline;">Start with a free strategy call.</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="process">
+        <div class="container two-column">
+          <div>
+            <div class="section-header">
+              <div class="eyebrow">Our Process</div>
+              <h2>Simple, clear, and built around your schedule.</h2>
+              <p>
+                No confusing marketing talk. We keep the process clean and transparent so you always know what’s happening with your brand online.
+              </p>
+            </div>
+            <div class="process-list">
+              <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                  <h3>Discovery & audit</h3>
+                  <p>We talk about your business, goals, and current profiles. We look at what’s working, what’s not, and where the biggest opportunities are.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                  <h3>Strategy & content plan</h3>
+                  <p>We map out platforms, posting frequency, content pillars, and campaign ideas that make sense for your brand and budget.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                  <h3>Creation & launch</h3>
+                  <p>We create the content, get your approval, and then publish and manage everything — including comments, captions, and ad tweaks.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-number">4</div>
+                <div>
+                  <h3>Optimization & reporting</h3>
+                  <p>Each month you get simple, visual reports showing what’s performing, what we’re testing next, and how it connects to your real-life results.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-header" style="margin-bottom:18px;">
+              <div class="eyebrow">Proof & trust</div>
+              <h2>We treat your brand like it’s our own.</h2>
+              <p>Here’s how we work to earn your trust long-term.</p>
+            </div>
+            <div class="trust-row">
+              <div class="quote-card">
+                <p>“Nao Agency makes social media feel simple. They took over our Instagram and within a couple of months we started seeing more people in store saying they ‘saw us on TikTok.’”</p>
+                <div class="quote-meta">
+                  <strong>– Example client name</strong><br />
+                  Local café owner
+                </div>
+              </div>
+              <div class="badge-list">
+                <div class="badge-item">
+                  <span class="badge-dot"></span>
+                  <span>No long-term lock-in — we earn your business every month.</span>
+                </div>
+                <div class="badge-item">
+                  <span class="badge-dot"></span>
+                  <span>Clear communication on WhatsApp / email — real humans, not bots.</span>
+                </div>
+                <div class="badge-item">
+                  <span class="badge-dot"></span>
+                  <span>Transparent reporting — you always see where your money goes.</span>
+                </div>
+                <div class="badge-item">
+                  <span class="badge-dot"></span>
+                  <span>Limited client spots so we can stay hands-on with each brand.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container contact-grid">
+          <div>
+            <div class="section-header">
+              <div class="eyebrow">Let’s Talk</div>
+              <h2>Tell us about your business.</h2>
+              <p>
+                Fill this out and we’ll reach out with a quick message to book a call or chat via DM — whatever is easier for you.
+              </p>
+            </div>
+            <form id="contact-form">
+              <div class="field-row">
+                <div>
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" placeholder="Full name" required />
+                </div>
+                <div>
+                  <label for="business">Business name</label>
+                  <input id="business" name="business" type="text" placeholder="Your brand / company" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                </div>
+                <div>
+                  <label for="platform">Main platform</label>
+                  <select id="platform" name="platform">
+                    <option value="">Choose one</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="Not sure">Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div>
+                  <label for="budget">Approx. monthly budget</label>
+                  <select id="budget" name="budget">
+                    <option value="">Select a range</option>
+                    <option value="under-500">$0 – $500</option>
+                    <option value="500-1500">$500 – $1,500</option>
+                    <option value="1500-3000">$1,500 – $3,000</option>
+                    <option value="3k-plus">$3,000+</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contact-preference">Preferred contact</label>
+                  <select id="contact-preference" name="contact-preference">
+                    <option value="email">Email</option>
+                    <option value="phone">Phone call</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="instagram-dm">Instagram DM</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="message">What can we help you with?</label>
+                <textarea id="message" name="message" placeholder="Tell us about your goals, current social media, and what you’d like to improve."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit inquiry</button>
+            </form>
+            <p style="margin-top:10px;font-size:11px;color:var(--muted);">
+              By submitting this form you agree to be contacted by Nao Agency regarding social media marketing services.
+            </p>
+          </div>
+          <aside>
+            <div class="contact-card">
+              <div>
+                <span class="eyebrow">Contact & Links</span>
+                <p class="contact-meta">
+                  Prefer to reach out directly? Use any of these links and mention you came from our card or bio link.
+                </p>
+              </div>
+              <div class="contact-meta-list">
+                <div>
+                  <span class="label">Website</span><br />
+                  naoagencies.com
+                </div>
+                <div>
+                  <span class="label">Instagram</span><br />
+                  @yournaoagency
+                </div>
+                <div>
+                  <span class="label">Email</span><br />
+                  hello@naoagencies.com
+                </div>
+              </div>
+              <div class="contact-tag-row">
+                <span class="pill">Strategy first</span>
+                <span class="pill">Clear communication</span>
+                <span class="pill">Small-business friendly</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> Nao Agency. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <span>·</span>
+          <a href="#contact">Work with us</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const navCta = document.querySelector(".nav-cta");
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      navCta.classList.toggle("open");
+    });
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href").slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth" });
+          navLinks.classList.remove("open");
+          navCta.classList.remove("open");
+        }
+      });
+    });
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Thanks for reaching out! We’ll get back to you shortly.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
